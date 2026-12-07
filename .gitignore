@@ -1,0 +1,15 @@
+Objects/
+Listings/
+DebugConfig/
+*.uvguix.*
+*.axf
+*.hex
+*.bin
+*.o
+*.d
+*.crf
+*.dep
+*.lnp
+*.build_log.htm
+*.map
+*.lst
