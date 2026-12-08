@@ -11,5 +11,11 @@ DebugConfig/
 *.dep
 *.lnp
 *.build_log.htm
+*.htm
+*.sct
+*.iex
+*.obj
+*.bak
+*.tmp
 *.map
 *.lst
