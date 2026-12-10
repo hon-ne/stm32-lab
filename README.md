@@ -63,7 +63,7 @@ OLED 面板需要约 7.5V 驱动电压，3.3V 不够，靠芯片内置电荷泵�
 
 会导致屏幕一直闪烁。
 
-### 5. ADC 读数永远不变（DMA 已配好）
+### 4. ADC 读数永远不变（DMA 已配好）
 
 现象：`HAL_ADC_Start_DMA` 返回 `HAL_OK`，DMA 是 Circular，但 `adc_buf` 的数字一直不动。
 
@@ -73,7 +73,7 @@ ADC 转换完一轮（两个通道）就停了，而 DMA 只是循环搬运**已
 
 改法：CubeMX → ADC1 → Parameter Settings → Continuous Conversion Mode = **Enabled**。改完重新生成，确认 `main.c` 里那一行变成 `ENABLE`。
 
-### 6. 多通道 ADC 不能轮询
+### 5. 多通道 ADC 不能轮询
 
 F1 的 ADC 在扫描模式下，**只有整个序列结束时才置一次 EOC**。用 `PollForConversion` 读第一次拿到通道 0，第二次拿到的还是同一个值。
 
@@ -87,7 +87,7 @@ F1 的 ADC 在扫描模式下，**只有整个序列结束时才置一次 EOC**�
 | DMA Memory Increment | 勾上（否则所有通道挤在 `adc_buf[0]`） |
 | DMA Data Width | Half Word（对应 `uint16_t`） |
 
-### 7. `(uint32_t *)adc_buf` 的强转
+### 6. `(uint32_t *)adc_buf` 的强转
 
 `HAL_ADC_Start_DMA` 的第二个参数类型是 `uint32_t *`，但数组必须是 `uint16_t`——**类型跟着 DMA 的 Data Width 走，不是跟着函数签名走**。
 
